@@ -1,0 +1,38 @@
+HOLO Hotel - HƯỚNG DẪN NHANH (bản chạy trên máy Windows)
+==========================================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Hotel" trên màn hình. Cửa sổ ứng dụng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     cửa sổ; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome: chuột phải biểu tượng khay > Mở bằng trình duyệt (hoặc
+     Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên chính máy này;
+     điện thoại, máy tính bảng trong quán cùng dùng thì bật truy cập qua Wi-Fi
+     (mạng LAN), hoặc cài bản máy chủ (VPS), xem docs/04-cai-dat-vps.md.
+   - Lần đầu: tạo tài khoản chủ cơ sở.
+
+2. BẮT ĐẦU
+   - Muốn xem thử: Cài đặt > Cơ sở > Tạo dữ liệu mẫu (chỉ khi chưa có phòng).
+   - Cài đặt > Cơ sở: tên, địa chỉ, số điện thoại, múi giờ.
+   - Cài đặt > Giờ nhận / trả & phụ thu: giờ nhận, trả, khung qua đêm,
+     phút ân hạn, mốc phụ thu nhận sớm / trả muộn, thời gian giữ chỗ.
+   - Phòng & giá: khai báo tầng / khu, loại phòng (giá giờ đầu, giờ tiếp,
+     qua đêm, ngày, phụ thu thêm khách) và các phòng.
+   - Dịch vụ & minibar: khai báo nước, mì, giặt là, phụ thu...
+   - Nhân viên: tạo tài khoản cho quản lý, lễ tân, buồng phòng, kế toán.
+   - Vận hành hằng ngày: Báo cáo & ca > Mở ca. Sơ đồ phòng > bấm phòng trống
+     để nhận khách vãng lai, hoặc Đặt phòng mới. Khách đến: mở đặt phòng >
+     Nhận phòng (nhập giấy tờ khách chính). Khách đi: ghi minibar > Trả phòng
+     > thu tiền. Buồng phòng: dọn xong bấm Xác nhận sạch. Cuối ca: Đóng ca &
+     đối soát tiền mặt.
+
+3. DỮ LIỆU & SAO LƯU
+   - Dữ liệu nằm ở %LOCALAPPDATA%\HotelHoloAI\data (bản portable: thư mục
+     data cạnh HotelHoloAI.exe).
+   - Tự sao lưu mỗi ngày và mỗi lần thoát, vào thư mục data\backups.
+   - Khi chuyển sang máy khác: chép nguyên thư mục data (gồm cả file secret.key).
+
+4. GỠ CÀI ĐẶT
+   - Bộ cài hỏi có xóa dữ liệu không. Chọn Không nếu sẽ cài lại.
+
+Mã nguồn và giấy phép: GPL-3.0-or-later, xem LICENSE.txt và README.
