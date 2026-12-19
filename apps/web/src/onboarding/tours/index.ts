@@ -276,7 +276,16 @@ const stay: TourDef = {
       title: 'Mở một đặt phòng',
       body: 'Bấm một dòng để mở. Hướng dẫn sẽ tự đi tiếp khi màn đặt phòng mở ra.',
       side: 'top',
-      advanceWhen: { route: '/bookings/' },
+      // Đi tiếp khi nội dung đặt phòng đã vẽ xong, không chỉ khi đổi đường dẫn. Bước kế (Tạm tính) luôn có ở mọi
+      // đặt phòng nên hiện ngay; không còn khoảng chờ mà popover cũ ghi "Xong" vẫn nằm trên màn hình.
+      advanceWhen: { appear: 'bk-bill' },
+    },
+    {
+      target: 'bk-bill',
+      optional: true,
+      title: 'Tạm tính',
+      body: 'Tiền phòng máy tự tính theo giờ, qua đêm hoặc theo ngày, cộng phụ thu sớm, muộn và dịch vụ, trừ số đã thu.',
+      side: 'left',
     },
     {
       target: 'bk-checkin',
@@ -305,13 +314,6 @@ const stay: TourDef = {
       title: 'Thu tiền',
       body: 'Thu cọc hoặc thu trước bằng tiền mặt, chuyển khoản, thẻ; tách nhiều hình thức trong một lần thu.',
       side: 'bottom',
-    },
-    {
-      target: 'bk-bill',
-      optional: true,
-      title: 'Tạm tính',
-      body: 'Tiền phòng máy tự tính theo giờ, qua đêm hoặc theo ngày, cộng phụ thu sớm, muộn và dịch vụ, trừ số đã thu.',
-      side: 'left',
     },
     {
       target: 'bk-checkout',

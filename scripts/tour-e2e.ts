@@ -269,6 +269,53 @@ async function runJourney(page: Page, label: string, viewer: { role: string; per
   }
 }
 
+/**
+ * Tour Nhận / trả phòng đi vào trong một đặt phòng thật: bấm một dòng ở danh sách, ngay khi nội dung đặt phòng
+ * vẽ xong thì popover phải sang bước bên trong (không còn đứng ở "Mở một đặt phòng" / "Xong"), rồi đi hết các bước.
+ */
+async function runStayInBooking(page: Page, label: string, viewer: { role: string; permissions: string[] }) {
+  if (!visibleTours(TOURS, viewer).some((t) => t.id === 'stay')) return;
+  await page.goto(BASE + '/guide');
+  await page.locator('[data-guide-tour="stay"] button').click();
+  let p = await readPop(page);
+  if (p?.step !== 'stay:0') return void errors.push(`[${label}] stay: không mở được bước đầu (${p?.step})`);
+  await clickAndWaitChange(page, '.driver-popover-next-btn', 'stay:0');
+  p = await readPop(page);
+  if (p?.step !== 'stay:1') return void errors.push(`[${label}] stay: không tới bước "Mở một đặt phòng" (${p?.step})`);
+  const rows = page.locator(`${sel('bookings-list')} tbody tr`);
+  if (!(await rows.count())) return void warn.push(`[${label}] stay: danh sách đặt phòng trống, không thử được phần trong đặt phòng`);
+  const inHouse = rows.filter({ hasText: /Đang ở|In house/ });
+  await ((await inHouse.count()) ? inHouse.first() : rows.first()).click({ force: true });
+  // Nội dung đặt phòng vẽ xong => trong 800 ms popover phải ở bước bên trong
+  await page.locator(sel('bk-bill')).first().waitFor({ state: 'visible', timeout: 10000 });
+  const moved = await page
+    .waitForFunction(() => {
+      const st = document.querySelector('.driver-popover')?.getAttribute('data-tour-step') ?? '';
+      return /^stay:\d+$/.test(st) && st !== 'stay:0' && st !== 'stay:1';
+    }, null, { timeout: 800 })
+    .then(() => true, () => false);
+  if (!moved) return void errors.push(`[${label}] stay: đã mở đặt phòng nhưng popover không sang bước bên trong (vẫn ${(await readPop(page, 500))?.step})`);
+  const steps = TOURS.find((t) => t.id === 'stay')!.steps;
+  const seen: string[] = [];
+  for (let n = 0; n < 12; n++) {
+    p = await readPop(page, 3000);
+    if (!p) break;
+    const target = steps[Number(p.step.split(':')[1])]?.target ?? '';
+    if (!target.startsWith('bk-')) errors.push(`[${label}] stay: bước ${p.step} không nằm trong đặt phòng`);
+    seen.push(target);
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${label}-stay-trong-dat-phong-${String(n + 1).padStart(2, '0')}.png`) });
+    if (isDone(p.next)) {
+      await page.locator('.driver-popover-next-btn').click();
+      break;
+    }
+    await clickAndWaitChange(page, '.driver-popover-next-btn', p.step);
+  }
+  if (seen.length < 3) errors.push(`[${label}] stay: chỉ hiện ${seen.length} bước trong đặt phòng (${seen.join(', ')})`);
+  await page.waitForTimeout(300);
+  if (await page.locator('.driver-popover').isVisible()) errors.push(`[${label}] stay: chưa đóng sau bước cuối`);
+  console.log(`  ${label} stay trong đặt phòng: ${seen.join(' → ')}`);
+}
+
 const browser = await launch();
 try {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
@@ -283,6 +330,7 @@ try {
       console.log(`Kiểm tra ${label}`);
       await checkSelectors(page, label, me, vp.desktop);
       await runTours(page, label, me);
+      await runStayInBooking(page, label, me);
       await runJourney(page, label, me, vp.desktop);
       await ctx.close();
     }

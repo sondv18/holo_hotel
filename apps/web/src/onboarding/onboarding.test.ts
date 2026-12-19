@@ -292,6 +292,22 @@ describe("What's New theo số phiên bản", () => {
 });
 
 describe('Nội dung tour', () => {
+  it('Nhận / trả phòng: chỉ đi tiếp khi nội dung đặt phòng đã vẽ, và bước kế chính là phần đó', () => {
+    // Lỗi cũ: đi tiếp theo đường dẫn, bước kế là nút chỉ có ở vài trạng thái => chờ hết hạn rồi mới hiện bước sau,
+    // trong lúc đó popover cũ "Xong" vẫn còn, bấm vào là kết thúc tour.
+    const steps = TOURS.find((x) => x.id === 'stay')!.steps;
+    const i = steps.findIndex((s) => s.target === 'bookings-list');
+    expect(i).toBeGreaterThan(-1);
+    const appear = steps[i]!.advanceWhen?.appear;
+    expect(appear).toBe('bk-bill');
+    expect(steps[i + 1]!.target).toBe(appear);
+    // Phần tử đó luôn được vẽ trong màn đặt phòng (không nằm trong điều kiện trạng thái)
+    const src = fs.readFileSync(new URL('../pages/BookingDetail.tsx', import.meta.url), 'utf8');
+    const at = src.indexOf('data-tour="bk-bill"');
+    expect(at).toBeGreaterThan(-1);
+    expect(src.slice(Math.max(0, at - 40), at)).not.toMatch(/&&\s*\(?\s*<div\s*$/);
+  });
+
   it('mã tour không trùng, mỗi tour có bước, checklist trỏ tới tour có thật', () => {
     const ids = TOURS.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);

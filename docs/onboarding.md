@@ -63,9 +63,13 @@ dữ kiện checklist và chỗ nối (`adapter.ts`).
   - Màn tài khoản không có quyền bị bỏ khỏi chuỗi. Màn lỗi hoặc thiếu hết phần tử được bỏ qua, hành trình đi tiếp
     màn kế, không dừng.
   - Màn **Nhận / trả phòng** chạy trong một đặt phòng cụ thể: bước 2 chỉ vào danh sách đặt phòng, người dùng bấm
-    một dòng thì hướng dẫn tự đi tiếp (`advanceWhen: { route: '/bookings/' }`) và chỉ các nút Nhận phòng,
-    Gia hạn / đổi phòng, Dịch vụ, Thu tiền, Tạm tính, Trả phòng (nút nào có tùy trạng thái đặt phòng). Không bấm
-    thì các bước đó tự bỏ qua.
+    một dòng thì hướng dẫn tự đi tiếp khi phần Tạm tính của đặt phòng đã vẽ xong
+    (`advanceWhen: { appear: 'bk-bill' }`, bước kế chính là Tạm tính — luôn có ở mọi đặt phòng), rồi chỉ các nút
+    Nhận phòng, Gia hạn / đổi phòng, Dịch vụ, Thu tiền, Trả phòng (nút nào có tùy trạng thái đặt phòng). Không bấm
+    thì các bước đó tự bỏ qua. Không dùng `advanceWhen: { route }` ở đây: đổi đường dẫn xảy ra trước khi dữ liệu
+    tải xong, bộ chạy phải chờ hết hạn các nút chưa có, trong lúc đó popover cũ ("Xong") vẫn còn và bấm vào là
+    kết thúc tour. Bộ đếm "Bước x/y" ở bước 2 chưa tính các bước trong đặt phòng (chưa có phần tử), tăng dần khi
+    chúng hiện ra.
   - Tự hiện ~1 giây sau khi chủ cơ sở (`autoStartRoles: ['owner']` của hành trình) đăng nhập lần đầu. Đóng
     giữa chừng cũng tính là đã xem (không tự hiện lại) nhưng **lưu chỗ dừng** (màn + bước, `state.resume`).
   - Trang Hướng dẫn: **"Xem toàn bộ từ đầu"** và **"Tiếp tục từ chỗ dừng"** (hiện khi có chỗ dừng, ghi "Đang dừng ở:
@@ -154,7 +158,8 @@ Kịch bản e2e báo lỗi (thoát mã 1) nếu phần tử `data-tour` của m
 (trừ bước `optional`), nếu tour không hiện popover, hoặc còn lớp phủ sau bước cuối. Với hành trình, nó báo lỗi
 nếu thứ tự màn khác `journeySegments` theo quyền, số "Màn x/y" sai, bộ đếm bước vượt tổng, "Trước" ở đầu màn 2
 không về cuối màn 1, "Bỏ qua" không dừng, "Tiếp tục từ chỗ dừng" mở sai bước, hoặc ❓ > "Từ màn này đến hết" ở màn
-giữa không đi đúng tới hết. Kịch bản chỉ đọc, không ghi dữ liệu nghiệp vụ (không tour nào cần mở ca).
+giữa không đi đúng tới hết. Với tour Nhận / trả phòng, nó mở một đặt phòng thật và báo lỗi nếu khi phần Tạm tính đã hiện mà
+sau 800 ms popover chưa sang bước bên trong, hoặc hiện ít hơn 3 bước trong đặt phòng. Kịch bản chỉ đọc, không ghi dữ liệu nghiệp vụ (không tour nào cần mở ca).
 
 ## Chép sang app HOLO khác
 
