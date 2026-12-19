@@ -38,7 +38,7 @@ export default function Catalog() {
       <PageHeader
         title={t('Dịch vụ & minibar')}
         actions={
-          <Button onClick={() => setF(empty())}>
+          <Button data-tour="catalog-add" onClick={() => setF(empty())}>
             <Plus size={16} /> {t('Thêm')}
           </Button>
         }
@@ -48,7 +48,7 @@ export default function Catalog() {
       ) : q.data.length === 0 ? (
         <Empty title={t('Chưa có dịch vụ')} />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div data-tour="catalog-list" className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-left text-xs text-slate-500">
               <tr>

@@ -78,7 +78,7 @@ export default function Calendar() {
             <Button variant="outline" size="sm" onClick={() => setFrom(addDays(from, 7))} aria-label={t('Tới 7 ngày')}>
               <ChevronRight size={16} />
             </Button>
-            <Select className="h-8 w-32" value={days} onChange={(e) => setDays(Number(e.target.value))}>
+            <Select data-tour="cal-range" className="h-8 w-32" value={days} onChange={(e) => setDays(Number(e.target.value))}>
               <option value={7}>{t('7 ngày')}</option>
               <option value={14}>{t('14 ngày')}</option>
               <option value={31}>{t('31 ngày')}</option>
@@ -101,7 +101,7 @@ export default function Calendar() {
               </div>
             </Card>
           )}
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div data-tour="cal-grid" className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
             <div style={{ minWidth: Math.max(720, days * 70 + 140) }}>
               <div className="sticky top-0 z-10 flex border-b border-slate-200 bg-slate-50 text-xs">
                 <div className="w-32 shrink-0 px-2 py-2 font-semibold">{t('Phòng')}</div>

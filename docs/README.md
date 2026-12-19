@@ -9,6 +9,7 @@ giá giờ / qua đêm / ngày, dịch vụ & minibar, buồng phòng, thu tiề
 | [02-dac-ta.md](02-dac-ta.md) | Phòng & giá, cách tính tiền, đặt phòng, dịch vụ, tiền, ca, **quy tắc BR-01..BR-21**, phân quyền, báo cáo, API |
 | [03-ke-hoach.md](03-ke-hoach.md) | Tên kỹ thuật, các giai đoạn xây dựng và điều kiện xong |
 | [04-cai-dat-vps.md](04-cai-dat-vps.md) | Cài đặt bản VPS (kế thừa từ khuôn) |
+| [onboarding.md](onboarding.md) | Module Hướng dẫn trong ứng dụng (product tour, hành trình liền mạch, checklist người mới) |
 | [release-notes](release-notes) | Ghi chú phát hành |
 
 Cách dựng dự án: theo khuôn chung `D:\ai_code\content_holoai\docs\KHUON-DU-AN.md` (sao chép từ `D:\ai_code\holo_eat`).

@@ -17,6 +17,7 @@ export default function Rooms() {
   return (
     <div>
       <PageHeader title={t('Phòng & giá')} />
+      <div data-tour="rooms-tabs">
       <Tabs
         value={tab}
         onChange={setTab}
@@ -26,6 +27,7 @@ export default function Rooms() {
           { id: 'areas', label: t('Tầng / khu') },
         ]}
       />
+      </div>
       {tab === 'types' && <Types />}
       {tab === 'rooms' && <RoomList />}
       {tab === 'areas' && <Areas />}
@@ -83,7 +85,7 @@ function Types() {
     <div className="space-y-3">
       <div className="flex justify-between gap-2">
         <p className="text-sm text-slate-500">{t('Đổi giá chỉ áp dụng cho đặt phòng tạo sau; đặt phòng đã có giữ giá đã chốt.')}</p>
-        <Button onClick={() => setF(emptyType())}>
+        <Button data-tour="rooms-add-type" onClick={() => setF(emptyType())}>
           <Plus size={16} /> {t('Thêm loại phòng')}
         </Button>
       </div>
@@ -92,7 +94,7 @@ function Types() {
       ) : q.data.length === 0 ? (
         <Empty title={t('Chưa có loại phòng')} />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div data-tour="rooms-types" className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-left text-xs text-slate-500">
               <tr>

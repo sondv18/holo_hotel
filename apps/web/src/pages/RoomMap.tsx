@@ -44,14 +44,14 @@ export default function RoomMap() {
     <div className="space-y-5">
       <PageHeader
         title={t('Sơ đồ phòng')}
-        subtitle={d && <Legend counts={d.counts} value={filter} onChange={setFilter} />}
+        subtitle={d && <span data-tour="map-legend" className="block"><Legend counts={d.counts} value={filter} onChange={setFilter} /></span>}
         actions={
           can('booking.create') && (
             <>
-              <Button variant="outline" onClick={() => setForm({ walkin: false, preset: {} })}>
+              <Button data-tour="map-new-booking" variant="outline" onClick={() => setForm({ walkin: false, preset: {} })}>
                 <Plus size={16} /> {t('Đặt phòng')}
               </Button>
-              <Button onClick={() => setForm({ walkin: true, preset: {} })}>
+              <Button data-tour="map-walkin" onClick={() => setForm({ walkin: true, preset: {} })}>
                 <LogIn size={16} /> {t('Khách vãng lai')}
               </Button>
             </>
@@ -71,6 +71,7 @@ export default function RoomMap() {
               items={[{ id: 'all', label: t('Tất cả') }, ...d.areas.map((a) => ({ id: a.id, label: a.name }))]}
             />
           )}
+          <div data-tour="map-rooms" className="space-y-5">
           {d.areas
             .filter((a) => area === 'all' || a.id === area)
             .map((a) => {
@@ -87,6 +88,7 @@ export default function RoomMap() {
                 </div>
               );
             })}
+          </div>
         </>
       )}
       {picked && (

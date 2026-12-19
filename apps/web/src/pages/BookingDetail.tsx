@@ -84,13 +84,13 @@ export default function BookingDetail() {
               </Button>
             )}
             {open && can('stay.checkin') && (
-              <Button onClick={() => setDlg('checkin')}>
+              <Button data-tour="bk-checkin" onClick={() => setDlg('checkin')}>
                 <LogIn size={16} /> {t('Nhận phòng')}
               </Button>
             )}
             {(open || inHouse) && can('booking.edit') && (
               <>
-                <Button variant="outline" onClick={() => setDlg('dates')}>
+                <Button data-tour="bk-dates" variant="outline" onClick={() => setDlg('dates')}>
                   <CalendarRange size={16} /> {inHouse ? t('Gia hạn / đổi giờ trả') : t('Đổi ngày')}
                 </Button>
                 <Button variant="outline" onClick={() => setDlg('move')}>
@@ -99,17 +99,17 @@ export default function BookingDetail() {
               </>
             )}
             {inHouse && can('charge.add') && (
-              <Button variant="outline" onClick={() => setDlg('charge')}>
+              <Button data-tour="bk-charge" variant="outline" onClick={() => setDlg('charge')}>
                 <Plus size={16} /> {t('Dịch vụ')}
               </Button>
             )}
             {b.status !== 'cancelled' && b.status !== 'no_show' && can('payment.collect') && (b.status !== 'checked_out' || bill.balance > 0) && (
-              <Button variant="outline" onClick={() => setDlg('pay')}>
+              <Button data-tour="bk-pay" variant="outline" onClick={() => setDlg('pay')}>
                 <Receipt size={16} /> {b.status === 'checked_out' ? t('Thu nợ') : open ? t('Thu cọc') : t('Thu tiền')}
               </Button>
             )}
             {inHouse && can('stay.checkout') && (
-              <Button onClick={() => setDlg('checkout')}>
+              <Button data-tour="bk-checkout" onClick={() => setDlg('checkout')}>
                 <LogOut size={16} /> {t('Trả phòng')}
               </Button>
             )}
@@ -200,6 +200,7 @@ export default function BookingDetail() {
         </div>
 
         <div className="space-y-4">
+          <div data-tour="bk-bill">
           <Card
             title={b.invoice ? t('Hóa đơn {code}', { code: b.invoice.code }) : inHouse ? t('Tạm tính đến hiện tại') : t('Tạm tính theo kế hoạch')}
             actions={
@@ -249,6 +250,7 @@ export default function BookingDetail() {
               ))}
             </div>
           </Card>
+          </div>
 
           <Card title={t('Dịch vụ phát sinh')}>
             {b.charges.length === 0 ? (

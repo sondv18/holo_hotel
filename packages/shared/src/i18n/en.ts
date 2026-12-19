@@ -118,6 +118,7 @@ export const EN: Record<string, string> = {
   'Chỉ mở được trình duyệt trên chính máy chạy HOLO Hotel': 'The browser can only be opened on the computer running HOLO Hotel',
 
   // HOLO Hotel
+  'Hướng dẫn': 'Guide',
   'Xoay tua': 'Rotation',
   'Phiếu dịch vụ': 'Service tickets',
   'Thu chi': 'Cash book',

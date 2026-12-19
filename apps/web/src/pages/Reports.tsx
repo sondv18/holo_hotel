@@ -21,6 +21,7 @@ export default function Reports() {
   return (
     <div>
       <PageHeader title={t('Báo cáo & ca')} />
+      <div data-tour="reports-tabs">
       <Tabs
         value={tab}
         onChange={setTab}
@@ -30,6 +31,7 @@ export default function Reports() {
           ...(can('audit.view') ? [{ id: 'audit' as Tab, label: t('Nhật ký thao tác') }] : []),
         ]}
       />
+      </div>
       {tab === 'summary' && <Summary />}
       {tab === 'shift' && <Shifts />}
       {tab === 'audit' && <Audit />}
@@ -63,7 +65,7 @@ function Summary() {
         <Button variant="outline" onClick={() => { setFrom(addDays(today, -6)); setTo(today); }}>
           {t('7 ngày qua')}
         </Button>
-        <Button variant="outline" onClick={exportCsv}>
+        <Button data-tour="reports-export" variant="outline" onClick={exportCsv}>
           <Download size={16} /> {t('Xuất Excel thu chi')}
         </Button>
       </div>
@@ -71,7 +73,7 @@ function Summary() {
         <Loading />
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-tour="reports-kpi" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Stat label={t('Công suất phòng')} value={`${r.occupancy}%`} sub={t('{s}/{a} đêm phòng', { s: r.roomNightsSold, a: r.roomNightsAvailable })} />
             <Stat label={t('Giá phòng bình quân (ADR)')} value={fmtVnd(r.adr)} sub={`RevPAR ${fmtVnd(r.revpar)}`} />
             <Stat label={t('Doanh thu')} value={fmtVnd(r.revenue)} sub={t('Phòng {r} · Dịch vụ {s}', { r: fmtVnd(r.roomRevenue), s: fmtVnd(r.serviceRevenue) })} />

@@ -34,6 +34,7 @@ export default function Housekeeping() {
   return (
     <div className="space-y-4">
       <PageHeader title={t('Buồng phòng')} subtitle={t('Phòng khách vừa trả, đổi phòng hoặc được đánh dấu bẩn sẽ vào danh sách chờ dọn.')} />
+      <div data-tour="hk-tabs">
       <Tabs
         value={tab}
         onChange={setTab}
@@ -43,10 +44,11 @@ export default function Housekeeping() {
           { id: 'all', label: t('Tất cả phòng') },
         ]}
       />
+      </div>
       {shown.length === 0 ? (
         <Empty title={tab === 'dirty' ? t('Không có phòng chờ dọn') : t('Không có phòng')} />
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div data-tour="hk-list" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {shown.map((r) => (
             <Card key={r.id}>
               <div className="flex items-start justify-between gap-2">

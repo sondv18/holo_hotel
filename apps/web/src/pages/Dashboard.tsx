@@ -8,6 +8,7 @@ import { t } from '../lib/i18n.ts';
 import { fmtDateTime, fmtNum, fmtVnd } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
 import { Card, Empty, Loading, PageHeader } from '../components/ui.tsx';
+import { OnboardingChecklist } from '../onboarding/index.ts';
 
 export default function Dashboard() {
   const me = useApp((s) => s.me)!;
@@ -18,11 +19,12 @@ export default function Dashboard() {
   return (
     <div className="space-y-4">
       <PageHeader title={shop.data?.name ?? 'HOLO Hotel'} subtitle={`${me.fullName} · ${t(ROLE_LABELS[me.role])}`} />
+      <OnboardingChecklist />
       {!d ? (
         <Loading />
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-tour="dash-stats" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Stat label={t('Công suất hiện tại')} value={`${d.occupancyNow}%`} sub={t('{n}/{m} phòng có khách', { n: d.inHouse, m: d.roomsTotal })} tone="text-brand-700" />
             <Stat label={t('Khách đến hôm nay')} value={fmtNum(d.arrivals)} sub={d.holdsExpiring ? t('{n} giữ chỗ sắp hết hạn', { n: d.holdsExpiring }) : undefined} />
             <Stat label={t('Khách đi hôm nay')} value={fmtNum(d.departures)} sub={d.overdue ? t('{n} phòng quá giờ trả', { n: d.overdue }) : undefined} tone={d.overdue ? 'text-red-600' : undefined} />

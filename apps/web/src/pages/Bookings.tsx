@@ -61,7 +61,7 @@ export default function Bookings() {
                 <Button variant="outline" onClick={() => setForm('walkin')}>
                   <LogIn size={16} /> {t('Khách vãng lai')}
                 </Button>
-                <Button onClick={() => setForm('book')}>
+                <Button data-tour="bookings-new" onClick={() => setForm('book')}>
                   <Plus size={16} /> {t('Đặt phòng')}
                 </Button>
               </>
@@ -72,7 +72,7 @@ export default function Bookings() {
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-60 flex-1">
           <Search size={16} className="absolute top-3 left-3 text-slate-400" />
-          <Input className="pl-9" placeholder={t('Tìm tên, SĐT, số giấy tờ, mã, phòng…')} value={q} onChange={(e) => setQ(e.target.value)} />
+          <Input data-tour="bookings-search" className="pl-9" placeholder={t('Tìm tên, SĐT, số giấy tờ, mã, phòng…')} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <Select className="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
           {FILTERS.map(([v, l]) => (
@@ -89,7 +89,7 @@ export default function Bookings() {
       ) : list.data.length === 0 ? (
         <Empty title={t('Không có đặt phòng phù hợp')} />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div data-tour="bookings-list" className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-left text-xs text-slate-500">
               <tr>

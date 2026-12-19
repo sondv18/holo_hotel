@@ -32,13 +32,13 @@ export default function Users() {
   });
   return (
     <div>
-      <PageHeader title={t('Nhân viên')} actions={<Button onClick={() => setForm(empty())}><Plus size={16} /> {t('Thêm tài khoản')}</Button>} />
+      <PageHeader title={t('Nhân viên')} actions={<Button data-tour="users-add" onClick={() => setForm(empty())}><Plus size={16} /> {t('Thêm tài khoản')}</Button>} />
       {!q.data ? (
         <Loading />
       ) : q.data.length === 0 ? (
         <Empty title={t('Chưa có tài khoản nào')} />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div data-tour="users-list" className="overflow-hidden rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-left text-slate-500">
               <tr>
