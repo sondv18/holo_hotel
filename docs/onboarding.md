@@ -64,12 +64,12 @@ dữ kiện checklist và chỗ nối (`adapter.ts`).
     màn kế, không dừng.
   - Màn **Nhận / trả phòng** chạy trong một đặt phòng cụ thể: bước 2 chỉ vào danh sách đặt phòng, người dùng bấm
     một dòng thì hướng dẫn tự đi tiếp khi phần Tạm tính của đặt phòng đã vẽ xong
-    (`advanceWhen: { appear: 'bk-bill' }`, bước kế chính là Tạm tính — luôn có ở mọi đặt phòng), rồi chỉ các nút
-    Nhận phòng, Gia hạn / đổi phòng, Dịch vụ, Thu tiền, Trả phòng (nút nào có tùy trạng thái đặt phòng). Không bấm
-    thì các bước đó tự bỏ qua. Không dùng `advanceWhen: { route }` ở đây: đổi đường dẫn xảy ra trước khi dữ liệu
+    (`advanceWhen: { appear: 'bk-bill' }`, bước kế chính là Tạm tính — luôn có ở mọi đặt phòng), rồi đi qua hàng
+    nút thao tác (Nhận phòng / Trả phòng), Thời gian lưu trú (gia hạn, đổi phòng), Khách lưu trú, Dịch vụ phát sinh,
+    Thu / hoàn tiền. Các bước chỉ vào **khối luôn có ở mọi trạng thái** (không chỉ vào nút chỉ hiện ở vài trạng
+    thái), nên tổng "Bước x/y" không đổi khi mở đặt phòng. Không bấm thì các bước đó tự bỏ qua. Không dùng `advanceWhen: { route }` ở đây: đổi đường dẫn xảy ra trước khi dữ liệu
     tải xong, bộ chạy phải chờ hết hạn các nút chưa có, trong lúc đó popover cũ ("Xong") vẫn còn và bấm vào là
-    kết thúc tour. Bộ đếm "Bước x/y" ở bước 2 chưa tính các bước trong đặt phòng (chưa có phần tử), tăng dần khi
-    chúng hiện ra.
+    kết thúc tour.
   - Tự hiện ~1 giây sau khi chủ cơ sở (`autoStartRoles: ['owner']` của hành trình) đăng nhập lần đầu. Đóng
     giữa chừng cũng tính là đã xem (không tự hiện lại) nhưng **lưu chỗ dừng** (màn + bước, `state.resume`).
   - Trang Hướng dẫn: **"Xem toàn bộ từ đầu"** và **"Tiếp tục từ chỗ dừng"** (hiện khi có chỗ dừng, ghi "Đang dừng ở:
@@ -176,7 +176,7 @@ Xem `docs/onboarding.md` của HOLO POS (bản gốc). Những chỗ HOLO Hotel 
 ## Giới hạn hiện tại
 
 - Trạng thái lưu theo máy: đổi máy/trình duyệt thì hành trình hiện lại và mất chỗ dừng (chấp nhận được, không sửa server).
-- Tour Nhận / trả phòng cần người dùng tự mở một đặt phòng; nút trong đặt phòng hiện theo trạng thái (đã ở thì
-  không có "Nhận phòng", chưa nhận thì không có "Trả phòng"), bước không có nút tự bỏ qua.
+- Tour Nhận / trả phòng cần người dùng tự mở một đặt phòng; bước Nhận phòng / Trả phòng khoanh cả hàng nút thao
+  tác (nút hiện theo trạng thái), không khoanh riêng từng nút.
 - Nút ❓ ở màn chi tiết đặt phòng bắt đầu từ màn Đặt phòng (lõi khớp màn theo tiền tố đường dẫn).
 - Hướng dẫn dạng chữ chỉ có tiếng Việt.

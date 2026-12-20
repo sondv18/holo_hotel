@@ -282,6 +282,9 @@ async function runStayInBooking(page: Page, label: string, viewer: { role: strin
   await clickAndWaitChange(page, '.driver-popover-next-btn', 'stay:0');
   p = await readPop(page);
   if (p?.step !== 'stay:1') return void errors.push(`[${label}] stay: không tới bước "Mở một đặt phòng" (${p?.step})`);
+  // Tổng "Bước x/y" trước khi mở đặt phòng: mở ra rồi tổng không được đổi (lõi 45d297d)
+  const totalOf = (s: string) => Number(/(\d+)\s*$/.exec(s)?.[1] ?? NaN);
+  const total0 = totalOf(p.progress);
   const rows = page.locator(`${sel('bookings-list')} tbody tr`);
   if (!(await rows.count())) return void warn.push(`[${label}] stay: danh sách đặt phòng trống, không thử được phần trong đặt phòng`);
   const inHouse = rows.filter({ hasText: /Đang ở|In house/ });
@@ -303,6 +306,7 @@ async function runStayInBooking(page: Page, label: string, viewer: { role: strin
     const target = steps[Number(p.step.split(':')[1])]?.target ?? '';
     if (!target.startsWith('bk-')) errors.push(`[${label}] stay: bước ${p.step} không nằm trong đặt phòng`);
     seen.push(target);
+    if (totalOf(p.progress) !== total0) errors.push(`[${label}] stay: tổng bước đổi khi mở đặt phòng (${total0} → "${p.progress}" ở ${p.step})`);
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${label}-stay-trong-dat-phong-${String(n + 1).padStart(2, '0')}.png`) });
     if (isDone(p.next)) {
       await page.locator('.driver-popover-next-btn').click();
@@ -313,7 +317,7 @@ async function runStayInBooking(page: Page, label: string, viewer: { role: strin
   if (seen.length < 3) errors.push(`[${label}] stay: chỉ hiện ${seen.length} bước trong đặt phòng (${seen.join(', ')})`);
   await page.waitForTimeout(300);
   if (await page.locator('.driver-popover').isVisible()) errors.push(`[${label}] stay: chưa đóng sau bước cuối`);
-  console.log(`  ${label} stay trong đặt phòng: ${seen.join(' → ')}`);
+  console.log(`  ${label} stay trong đặt phòng: ${seen.join(' → ')} (tổng ${total0} bước, không đổi)`);
 }
 
 const browser = await launch();

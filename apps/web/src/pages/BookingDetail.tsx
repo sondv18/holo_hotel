@@ -77,20 +77,20 @@ export default function BookingDetail() {
         }
         subtitle={`${b.code} · ${b.roomTypeName} · ${t(RATE_LABELS[b.rateType])} · ${t(SOURCE_LABELS[b.source] ?? b.source)}`}
         actions={
-          <div className="flex flex-wrap gap-2 print:hidden">
+          <div data-tour="bk-actions" className="flex flex-wrap gap-2 print:hidden">
             {b.status === 'hold' && can('booking.edit') && (
               <Button variant="outline" onClick={() => void P(`/bookings/${id}/confirm`, {}, t('Đã xác nhận'))} loading={busy}>
                 {t('Xác nhận')}
               </Button>
             )}
             {open && can('stay.checkin') && (
-              <Button data-tour="bk-checkin" onClick={() => setDlg('checkin')}>
+              <Button onClick={() => setDlg('checkin')}>
                 <LogIn size={16} /> {t('Nhận phòng')}
               </Button>
             )}
             {(open || inHouse) && can('booking.edit') && (
               <>
-                <Button data-tour="bk-dates" variant="outline" onClick={() => setDlg('dates')}>
+                <Button variant="outline" onClick={() => setDlg('dates')}>
                   <CalendarRange size={16} /> {inHouse ? t('Gia hạn / đổi giờ trả') : t('Đổi ngày')}
                 </Button>
                 <Button variant="outline" onClick={() => setDlg('move')}>
@@ -99,17 +99,17 @@ export default function BookingDetail() {
               </>
             )}
             {inHouse && can('charge.add') && (
-              <Button data-tour="bk-charge" variant="outline" onClick={() => setDlg('charge')}>
+              <Button variant="outline" onClick={() => setDlg('charge')}>
                 <Plus size={16} /> {t('Dịch vụ')}
               </Button>
             )}
             {b.status !== 'cancelled' && b.status !== 'no_show' && can('payment.collect') && (b.status !== 'checked_out' || bill.balance > 0) && (
-              <Button data-tour="bk-pay" variant="outline" onClick={() => setDlg('pay')}>
+              <Button variant="outline" onClick={() => setDlg('pay')}>
                 <Receipt size={16} /> {b.status === 'checked_out' ? t('Thu nợ') : open ? t('Thu cọc') : t('Thu tiền')}
               </Button>
             )}
             {inHouse && can('stay.checkout') && (
-              <Button data-tour="bk-checkout" onClick={() => setDlg('checkout')}>
+              <Button onClick={() => setDlg('checkout')}>
                 <LogOut size={16} /> {t('Trả phòng')}
               </Button>
             )}
@@ -134,6 +134,7 @@ export default function BookingDetail() {
 
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="space-y-4">
+          <div data-tour="bk-stay">
           <Card title={t('Thời gian lưu trú')}>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               <Info label={t('Nhận phòng dự kiến')}>{fmtDateTime(b.checkInPlan)}</Info>
@@ -152,7 +153,9 @@ export default function BookingDetail() {
               </Info>
             </dl>
           </Card>
+          </div>
 
+          <div data-tour="bk-guests">
           <Card
             title={t('Khách lưu trú')}
             actions={
@@ -181,6 +184,7 @@ export default function BookingDetail() {
               </div>
             )}
           </Card>
+          </div>
 
           {b.roomHistory.length > 0 && (
             <Card title={t('Lịch sử phòng')}>
@@ -252,6 +256,7 @@ export default function BookingDetail() {
           </Card>
           </div>
 
+          <div data-tour="bk-charges">
           <Card title={t('Dịch vụ phát sinh')}>
             {b.charges.length === 0 ? (
               <div className="text-sm text-slate-500">{t('Chưa có dịch vụ.')}</div>
@@ -282,7 +287,9 @@ export default function BookingDetail() {
               </table>
             )}
           </Card>
+          </div>
 
+          <div data-tour="bk-payments">
           <Card
             title={t('Thu / hoàn tiền')}
             actions={
@@ -314,6 +321,7 @@ export default function BookingDetail() {
               </div>
             )}
           </Card>
+          </div>
         </div>
       </div>
 

@@ -156,22 +156,26 @@ const en: Record<string, string> = {
   'Mở một đặt phòng': 'Open a booking',
   'Bấm một dòng để mở. Hướng dẫn sẽ tự đi tiếp khi màn đặt phòng mở ra.': 'Click a row to open it. The guide continues by itself once the booking opens.',
   'Nhận phòng': 'Check in',
-  'Xếp phòng (nếu chưa), khai báo giấy tờ khách lưu trú rồi bấm nhận. Giờ nhận thực tế được ghi lại để tính tiền.':
-    'Assign a room (if not yet), register the guests\' ID documents and confirm. The actual check-in time is recorded for billing.',
+  'Nút thao tác đổi theo trạng thái. Khách đến: bấm Nhận phòng, xếp phòng (nếu chưa), khai báo giấy tờ rồi xác nhận; giờ nhận thực tế được ghi lại để tính tiền.':
+    'The action buttons change with the booking status. When guests arrive: click Check in, assign a room (if not yet), register their ID documents and confirm; the actual check-in time is recorded for billing.',
   'Gia hạn, đổi phòng': 'Extend, move room',
-  'Khách ở thêm thì gia hạn giờ trả; cần chuyển phòng thì đổi phòng. Tiền phòng tự tính lại, phòng cũ chuyển sang chờ dọn.':
-    'Extend the check-out time when guests stay longer, or move them to another room. The room charge is recalculated and the old room goes to needs cleaning.',
+  'Giờ nhận / trả dự kiến và thực tế. Khách ở thêm thì Gia hạn giờ trả; cần chuyển phòng thì Đổi phòng. Tiền phòng tự tính lại, phòng cũ chuyển sang chờ dọn.':
+    'Planned and actual check-in / check-out times. Extend the check-out time when guests stay longer, or Move room. The room charge is recalculated and the old room goes to needs cleaning.',
+  'Khách lưu trú': 'Guests',
+  'Danh sách khách ở trong phòng kèm giấy tờ để khai báo lưu trú. Thêm khách khi có người đến sau.':
+    'The guests staying in the room with their ID documents for residence registration. Add guests who arrive later.',
   'Dịch vụ, minibar': 'Services, minibar',
-  'Ghi nước, bia, giặt ủi, hư hỏng vào phòng. Tiền cộng vào hóa đơn.': 'Charge drinks, laundry or damages to the room. They are added to the bill.',
+  'Ghi nước, bia, giặt ủi, hư hỏng vào phòng bằng nút Dịch vụ khi khách đang ở. Tiền cộng vào hóa đơn.':
+    'Use the Services button while guests are in house to charge drinks, laundry or damages to the room. They are added to the bill.',
   'Thu tiền': 'Take payment',
-  'Thu cọc hoặc thu trước bằng tiền mặt, chuyển khoản, thẻ; tách nhiều hình thức trong một lần thu.':
-    'Take a deposit or prepayment by cash, transfer or card; split one payment across several methods.',
+  'Thu cọc hoặc thu trước bằng tiền mặt, chuyển khoản, thẻ; tách nhiều hình thức trong một lần thu. Các lần thu, hoàn tiền hiện ở đây.':
+    'Take a deposit or prepayment by cash, transfer or card; split one payment across several methods. Payments and refunds are listed here.',
   'Tạm tính': 'Running bill',
   'Tiền phòng máy tự tính theo giờ, qua đêm hoặc theo ngày, cộng phụ thu sớm, muộn và dịch vụ, trừ số đã thu.':
     'The room charge is calculated by hour, overnight or day, plus early / late surcharges and services, minus what has been paid.',
   'Trả phòng': 'Check out',
-  'Kiểm tra minibar, thu nốt tiền còn lại và chốt hóa đơn. Phòng tự chuyển sang chờ dọn cho buồng phòng.':
-    'Check the minibar, collect the remaining balance and close the bill. The room moves to needs cleaning for housekeeping.',
+  'Khách đi: bấm Trả phòng, kiểm tra minibar, thu nốt tiền còn lại và chốt hóa đơn. Phòng tự chuyển sang chờ dọn cho buồng phòng.':
+    'When guests leave: click Check out, check the minibar, collect the remaining balance and close the bill. The room moves to needs cleaning for housekeeping.',
   // Tour: Buồng phòng
   'Buồng phòng': 'Housekeeping',
   'Danh sách phòng chờ dọn, xác nhận sạch, báo bảo trì.': 'Rooms waiting to be cleaned, marking rooms clean, reporting maintenance.',

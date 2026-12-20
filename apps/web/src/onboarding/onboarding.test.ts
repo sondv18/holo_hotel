@@ -292,6 +292,21 @@ describe("What's New theo số phiên bản", () => {
 });
 
 describe('Nội dung tour', () => {
+  it('Nhận / trả phòng: các bước trong đặt phòng chỉ vào khối luôn có ở mọi trạng thái (tổng "Bước x/y" không đổi)', () => {
+    // Lỗi cũ: chỉ vào nút Nhận phòng / Trả phòng… chỉ hiện ở vài trạng thái => mở khách đang ở thì tổng giảm 8 → 7.
+    const steps = TOURS.find((x) => x.id === 'stay')!.steps;
+    const inside = steps.slice(steps.findIndex((s) => s.target === 'bookings-list') + 1).map((s) => s.target as string);
+    expect(inside.length).toBeGreaterThanOrEqual(5);
+    const src = fs.readFileSync(new URL('../pages/BookingDetail.tsx', import.meta.url), 'utf8').split(/\r?\n/);
+    for (const target of new Set(inside)) {
+      const i = src.findIndex((l) => l.includes(`data-tour="${target}"`));
+      expect(i, target).toBeGreaterThan(-1);
+      // không nằm trong một điều kiện {… && (…)} của trạng thái đặt phòng / quyền
+      expect(src[i]!.trimStart().startsWith('<div'), target).toBe(true);
+      expect(src[i - 1]!.trimEnd().endsWith('&& ('), target).toBe(false);
+    }
+  });
+
   it('Nhận / trả phòng: chỉ đi tiếp khi nội dung đặt phòng đã vẽ, và bước kế chính là phần đó', () => {
     // Lỗi cũ: đi tiếp theo đường dẫn, bước kế là nút chỉ có ở vài trạng thái => chờ hết hạn rồi mới hiện bước sau,
     // trong lúc đó popover cũ "Xong" vẫn còn, bấm vào là kết thúc tour.
