@@ -320,6 +320,24 @@ describe('ca lễ tân, báo cáo, phân quyền', () => {
     expect(closed.diff).toBe(-50000);
   });
 
+  it('lễ tân tự mở / đóng ca qua đúng các API màn Ca lễ tân gọi; không xem được báo cáo kỳ', async () => {
+    const le = await staff('letan6', 'receptionist');
+    // màn Ca lễ tân gọi /shifts/current và /shifts ngay khi mở
+    expect((await le.ok<{ shift: ShiftDto | null }>('GET', '/shifts/current')).shift).toBeNull();
+    expect(await le.ok<ShiftDto[]>('GET', '/shifts')).toEqual([]);
+    const opened = await le.ok<ShiftDto>('POST', '/shifts/open', { openingCash: 500000 });
+    expect(opened.closedAt).toBeNull();
+    // bấm mở lần nữa: trả lại đúng ca đang mở, không tạo ca thứ hai
+    expect((await le.ok<ShiftDto>('POST', '/shifts/open', { openingCash: 0 })).id).toBe(opened.id);
+    const list = await le.ok<ShiftDto[]>('GET', '/shifts');
+    expect(list.map((x) => x.id)).toEqual([opened.id]);
+    const closed = await le.ok<ShiftDto>('POST', '/shifts/close', { countedCash: 500000 });
+    expect(closed.diff).toBe(0);
+    expect((await le.ok<{ shift: ShiftDto | null }>('GET', '/shifts/current')).shift).toBeNull();
+    // tab Báo cáo kỳ không hiện cho lễ tân vì máy chủ chặn
+    expect((await le.req('GET', `/reports/summary?from=${D0}&to=${D1}`)).statusCode).toBe(403);
+  });
+
   it('báo cáo công suất, ADR, doanh thu; tổng quan hôm nay; xuất CSV', async () => {
     const b = await bookOk();
     clock = at(D0, '14:00');

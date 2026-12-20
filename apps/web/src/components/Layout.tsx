@@ -6,6 +6,7 @@ import type { Permission } from '@hotel/shared';
 import { api, errMsg } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
 import { toast, useApp } from '../lib/store.ts';
+import { REPORTS_NEED, canAny } from '../lib/access.ts';
 import { cx } from './ui.tsx';
 import { LangSwitch } from './LangSwitch.tsx';
 
@@ -21,20 +22,20 @@ export function Layout({ children }: { children: ReactNode }) {
   const wide = /^\/(map|calendar|dashboard|bookings|reports)$/.test(loc.pathname);
 
   // Menu theo quyền của vai trò (docs/02-dac-ta.md mục Phân quyền)
-  const all: { to: string; label: string; icon: ReactNode; end?: boolean; need?: Permission }[] = [
+  const all: { to: string; label: string; icon: ReactNode; end?: boolean; need?: Permission | Permission[] }[] = [
     { to: '/map', label: t('Sơ đồ phòng'), icon: <LayoutGrid size={18} />, need: 'room.view' },
     { to: '/calendar', label: t('Lịch đặt phòng'), icon: <CalendarRange size={18} />, need: 'room.view' },
     { to: '/bookings', label: t('Đặt phòng'), icon: <ClipboardList size={18} />, need: 'room.view' },
     { to: '/housekeeping', label: t('Buồng phòng'), icon: <SprayCan size={18} />, need: 'housekeeping.update' },
     { to: '/dashboard', label: t('Tổng quan'), icon: <LayoutDashboard size={18} />, need: 'room.view' },
-    { to: '/reports', label: t('Báo cáo & ca'), icon: <ChartColumn size={18} />, need: 'report.view' },
+    { to: '/reports', label: t('Báo cáo & ca'), icon: <ChartColumn size={18} />, need: REPORTS_NEED },
     { to: '/catalog', label: t('Dịch vụ & minibar'), icon: <ConciergeBell size={18} />, need: 'catalog.manage' },
     { to: '/rooms', label: t('Phòng & giá'), icon: <Building2 size={18} />, need: 'venue.manage' },
     { to: '/users', label: t('Nhân viên'), icon: <UserCog size={18} />, need: 'users.manage' },
     { to: '/guide', label: t('Hướng dẫn'), icon: <BookOpen size={18} /> },
     { to: '/settings', label: t('Cài đặt'), icon: <Settings size={18} /> },
   ];
-  const items = all.filter((i) => !i.need || can(i.need));
+  const items = all.filter((i) => canAny(can, i.need));
 
   const logout = async () => {
     await api.post('/auth/logout').catch(() => undefined);

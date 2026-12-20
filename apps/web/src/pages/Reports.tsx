@@ -12,12 +12,14 @@ import { fmtDate, fmtDateTime, fmtNum, fmtVnd } from '../lib/format.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { isoDay, METHOD_LABELS } from '../lib/hotel.ts';
 import { Button, Card, Field, Input, Loading, PageHeader, Tabs, cx } from '../components/ui.tsx';
-
-type Tab = 'summary' | 'shift' | 'audit';
+import { reportsTabs, type ReportsTab as Tab } from '../lib/access.ts';
 
 export default function Reports() {
   const can = useApp((s) => s.can);
-  const [tab, setTab] = useState<Tab>('summary');
+  // Lễ tân (chỉ có shift.manage) vào thẳng tab Ca lễ tân; báo cáo kỳ cần report.view
+  const tabs = reportsTabs(can);
+  const [tab, setTab] = useState<Tab>(tabs[0] ?? 'shift');
+  const label: Record<Tab, string> = { summary: t('Báo cáo kỳ'), shift: t('Ca lễ tân'), audit: t('Nhật ký thao tác') };
   return (
     <div>
       <PageHeader title={t('Báo cáo & ca')} />
@@ -25,14 +27,10 @@ export default function Reports() {
       <Tabs
         value={tab}
         onChange={setTab}
-        items={[
-          { id: 'summary', label: t('Báo cáo kỳ') },
-          { id: 'shift', label: t('Ca lễ tân') },
-          ...(can('audit.view') ? [{ id: 'audit' as Tab, label: t('Nhật ký thao tác') }] : []),
-        ]}
+        items={tabs.map((id) => ({ id, label: label[id] }))}
       />
       </div>
-      {tab === 'summary' && <Summary />}
+      {tab === 'summary' && tabs.includes('summary') && <Summary />}
       {tab === 'shift' && <Shifts />}
       {tab === 'audit' && <Audit />}
     </div>
