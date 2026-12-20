@@ -7,7 +7,7 @@ HOLO Hotel - HƯỚNG DẪN NHANH (bản chạy trên máy Windows)
      cửa sổ; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
    - Muốn dùng Chrome: chuột phải biểu tượng khay > Mở bằng trình duyệt (hoặc
      Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên chính máy này;
-     điện thoại, máy tính bảng trong quán cùng dùng thì bật truy cập qua Wi-Fi
+     điện thoại, máy tính bảng trong khách sạn cùng dùng thì bật truy cập qua Wi-Fi
      (mạng LAN), hoặc cài bản máy chủ (VPS), xem docs/04-cai-dat-vps.md.
    - Lần đầu: tạo tài khoản chủ cơ sở.
 

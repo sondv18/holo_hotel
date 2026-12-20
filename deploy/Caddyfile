@@ -1,7 +1,7 @@
 # Caddy tự xin chứng chỉ HTTPS (Let's Encrypt) cho tên miền khai báo trong .env
 {$HT_DOMAIN} {
 	encode zstd gzip
-	# Bảng xoay tua cập nhật tức thời (SSE): không gom đệm
+	# Sơ đồ phòng cập nhật tức thời (SSE): không gom đệm
 	reverse_proxy app:47990 {
 		flush_interval -1
 	}
