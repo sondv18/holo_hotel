@@ -105,6 +105,8 @@ export async function registerRoutes(app: FastifyInstance, ctx: AppContext): Pro
     mode: ctx.isServer ? 'server' : 'desktop',
     needsToken: !!ctx.opts.server?.setupToken,
     version: ctx.opts.version,
+    // Múi giờ của cơ sở (trống thì múi giờ của máy chủ): giao diện tính ngày / giờ nghiệp vụ theo múi giờ này
+    timezone: rooms.tz(ctx) ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
   }));
   app.post(`${P}/setup`, async (req) => {
     auth.setup(ctx, SetupInput.parse(req.body));

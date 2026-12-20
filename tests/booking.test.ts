@@ -306,6 +306,15 @@ describe('nhận phòng, lưu trú, trả phòng', () => {
   });
 });
 
+describe('múi giờ cho giao diện', () => {
+  it('/setup/status trả múi giờ của cơ sở (giao diện tính giờ nhận / trả theo múi giờ này)', async () => {
+    const st = (await app.inject({ method: 'GET', url: '/api/v1/setup/status' })).json() as { timezone: string };
+    expect(st.timezone).toBe(TZ);
+    await c.ok('PUT', '/shop', { name: 'Khách sạn Thử', timezone: 'Asia/Tokyo' });
+    expect(((await app.inject({ method: 'GET', url: '/api/v1/setup/status' })).json() as { timezone: string }).timezone).toBe('Asia/Tokyo');
+  });
+});
+
 describe('ca lễ tân, báo cáo, phân quyền', () => {
   it('BR-19 đóng ca đối soát tiền mặt; lệch phải ghi lý do', async () => {
     const le = await staff('letan5', 'receptionist');

@@ -5,12 +5,13 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { addDays, BOOKING_STATUS_LABELS, type BookingStatus, type CalendarDto } from '@hotel/shared';
+import { addDays, BOOKING_STATUS_LABELS, dayTimeToMs, type BookingStatus, type CalendarDto } from '@hotel/shared';
 import { api } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
 import { fmtDate } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
 import { BAR_COLOR, isoDay } from '../lib/hotel.ts';
+import { zone } from '../lib/zone.ts';
 import { Button, Card, Loading, PageHeader, Select, cx } from '../components/ui.tsx';
 import { BookingForm, type BookingPreset } from '../components/BookingForm.tsx';
 
@@ -36,8 +37,8 @@ export default function Calendar() {
 
   const cellClick = (roomId: string, typeId: string, day: string) => {
     if (!can('booking.create')) return;
-    const [y, m, dd] = day.split('-').map(Number);
-    setPreset({ roomId, typeId, start: new Date(y!, m! - 1, dd!, 14).getTime(), end: new Date(y!, m! - 1, dd! + 1, 12).getTime() });
+    // giờ của cơ sở, không phải giờ của máy đang mở
+    setPreset({ roomId, typeId, start: dayTimeToMs(day, '14:00', zone()), end: dayTimeToMs(addDays(day, 1), '12:00', zone()) });
   };
 
   const Bar = ({ b }: { b: CalendarDto['bookings'][number] }) => (

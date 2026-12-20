@@ -8,6 +8,7 @@ import { api, errMsg } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { Appearance } from '../components/Appearance.tsx';
+import { setZone } from '../lib/zone.ts';
 import { OnboardingSettingsCard } from '../onboarding/index.ts';
 import { LegalSummary } from '../components/Terms.tsx';
 import { Button, Card, Field, Input, Loading, PageHeader, Select, Tabs } from '../components/ui.tsx';
@@ -65,7 +66,9 @@ function Shop() {
     setBusy(true);
     try {
       await api.put('/shop', f);
-      await qc.invalidateQueries({ queryKey: ['shop'] });
+      // đổi múi giờ: giao diện tính lại theo múi giờ mới (trống = múi giờ máy chủ)
+      setZone((await api.get<{ timezone?: string }>('/setup/status')).timezone);
+      await qc.invalidateQueries();
       toast(t('Đã lưu'));
     } catch (e) {
       toast(errMsg(e), 'error');

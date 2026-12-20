@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Nhãn, màu và tiện ích ngày giờ dùng chung cho các màn lưu trú.
 import type { BookingStatus, PayMethod, RoomStatus } from '@hotel/shared';
+import { addDays, dayTimeToMs } from '@hotel/shared';
+import { fromZonedInput, toZonedInput, zone, zonedDay } from './zone.ts';
 
 export const ROOM_STATUS: Record<RoomStatus, { label: string; box: string; dot: string }> = {
   free: { label: 'Trống sạch', box: 'border-emerald-300 bg-emerald-50 hover:border-emerald-400', dot: 'bg-emerald-500' },
@@ -34,22 +36,18 @@ export const BAR_COLOR: Record<BookingStatus, string> = {
 export const METHOD_LABELS: Record<PayMethod, string> = { cash: 'Tiền mặt', transfer: 'Chuyển khoản', card: 'Thẻ' };
 export const SOURCE_LABELS: Record<string, string> = { walkin: 'Vãng lai', phone: 'Điện thoại', online: 'Trực tuyến', ota: 'Kênh OTA', other: 'Khác' };
 
-const p2 = (n: number) => String(n).padStart(2, '0');
-/** ms → giá trị cho <input type="datetime-local"> (giờ của máy đang dùng). */
+/** ms → giá trị cho <input type="datetime-local"> (giờ của cơ sở, xem lib/zone.ts). */
 export function toLocalInput(ms: number): string {
-  const d = new Date(ms);
-  return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`;
+  return toZonedInput(ms);
 }
 export function fromLocalInput(s: string): number {
-  return s ? new Date(s).getTime() : 0;
+  return fromZonedInput(s);
 }
-/** Hôm nay + n ngày, giờ hh:mm (giờ máy). */
+/** Hôm nay + n ngày, giờ hh:mm (giờ của cơ sở). */
 export function dayAt(n: number, hm: string): number {
-  const d = new Date();
-  const [h, m] = hm.split(':').map(Number);
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, h ?? 0, m ?? 0).getTime();
+  return dayTimeToMs(addDays(zonedDay(Date.now()), n), hm, zone());
 }
+/** Ngày yyyy-mm-dd (giờ của cơ sở). */
 export function isoDay(ms: number): string {
-  const d = new Date(ms);
-  return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  return zonedDay(ms);
 }
