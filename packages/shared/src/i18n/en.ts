@@ -110,6 +110,8 @@ export const EN: Record<string, string> = {
 
   // HOLO Hotel
   'Hướng dẫn': 'Guide',
+  'Giờ': 'Hour',
+  'Phút': 'Minute',
   'Địa chỉ': 'Address',
   'Số điện thoại': 'Phone',
   'Quản lý': 'Manager',

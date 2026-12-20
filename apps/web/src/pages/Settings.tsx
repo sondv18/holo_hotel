@@ -12,6 +12,7 @@ import { setZone } from '../lib/zone.ts';
 import { OnboardingSettingsCard } from '../onboarding/index.ts';
 import { LegalSummary } from '../components/Terms.tsx';
 import { Button, Card, Field, Input, Loading, PageHeader, Select, Tabs } from '../components/ui.tsx';
+import { TimeInput } from '../components/TimeInput.tsx';
 
 type Tab = 'shop' | 'policy' | 'appearance' | 'account';
 
@@ -210,7 +211,7 @@ function TierEditor({ value, onChange, word }: { value: Policy['early']; onChang
       {value.map((x, k) => (
         <div key={k} className="flex items-center gap-2 text-sm">
           <span className="w-16 shrink-0 text-slate-500">{word}</span>
-          <Input type="time" className="w-32" value={x.at === '24:00' ? '23:59' : x.at} onChange={(e) => onChange(value.map((y, j) => (j === k ? { ...y, at: e.target.value === '23:59' ? '24:00' : e.target.value } : y)))} />
+          <TimeInput className="w-36 shrink-0" value={x.at === '24:00' ? '23:59' : x.at} onChange={(v) => onChange(value.map((y, j) => (j === k ? { ...y, at: v === '23:59' ? '24:00' : v } : y)))} />
           <span>→</span>
           <Input type="number" className="w-24" min={0} max={200} value={x.percent} onChange={(e) => onChange(value.map((y, j) => (j === k ? { ...y, percent: Number(e.target.value) } : y)))} />
           <span>% {t('giá ngày')}</span>
@@ -268,16 +269,16 @@ function PolicyForm() {
         <Card title={t('Giờ nhận / trả phòng')}>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label={t('Giờ nhận phòng (theo ngày)')}>
-              <Input type="time" value={f.checkinTime} onChange={(e) => set({ checkinTime: e.target.value })} />
+              <TimeInput value={f.checkinTime} onChange={(v) => set({ checkinTime: v })} />
             </Field>
             <Field label={t('Giờ trả phòng (theo ngày)')}>
-              <Input type="time" value={f.checkoutTime} onChange={(e) => set({ checkoutTime: e.target.value })} />
+              <TimeInput value={f.checkoutTime} onChange={(v) => set({ checkoutTime: v })} />
             </Field>
             <Field label={t('Qua đêm từ')}>
-              <Input type="time" value={f.overnightStart} onChange={(e) => set({ overnightStart: e.target.value })} />
+              <TimeInput value={f.overnightStart} onChange={(v) => set({ overnightStart: v })} />
             </Field>
             <Field label={t('Qua đêm đến (sáng hôm sau)')}>
-              <Input type="time" value={f.overnightEnd} onChange={(e) => set({ overnightEnd: e.target.value })} />
+              <TimeInput value={f.overnightEnd} onChange={(v) => set({ overnightEnd: v })} />
             </Field>
             <Field label={t('Phút ân hạn')} hint={t('Trễ / sớm trong số phút này không tính thêm.')}>
               <Input type="number" min={0} value={f.graceMinutes} onChange={(e) => set({ graceMinutes: Number(e.target.value) })} />

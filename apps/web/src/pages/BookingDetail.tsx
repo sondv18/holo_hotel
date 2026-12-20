@@ -24,6 +24,7 @@ import { newKey } from '../lib/live.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { fromLocalInput, METHOD_LABELS, SOURCE_LABELS, STATUS_COLOR, toLocalInput } from '../lib/hotel.ts';
 import { Badge, Button, Card, Field, Input, Loading, Modal, PageHeader, Select, Textarea, cx } from '../components/ui.tsx';
+import { LocalDateTimeInput } from '../components/TimeInput.tsx';
 import { emptyGuest, GuestFields, type GuestForm } from '../components/GuestFields.tsx';
 
 type Dialog = 'checkin' | 'dates' | 'move' | 'charge' | 'pay' | 'refund' | 'checkout' | 'cancel' | 'noshow' | 'discount' | 'rate' | 'adjust' | 'guest' | null;
@@ -470,11 +471,11 @@ function DatesDialog({ b, busy, close, P }: DProps) {
       <div className="space-y-3">
         {!inHouse && (
           <Field label={t('Nhận phòng')}>
-            <Input type="datetime-local" value={toLocalInput(start)} onChange={(e) => setStart(fromLocalInput(e.target.value))} />
+            <LocalDateTimeInput value={toLocalInput(start)} onChange={(v) => setStart(fromLocalInput(v))} />
           </Field>
         )}
         <Field label={t('Trả phòng dự kiến')}>
-          <Input type="datetime-local" value={toLocalInput(end)} onChange={(e) => setEnd(fromLocalInput(e.target.value))} />
+          <LocalDateTimeInput value={toLocalInput(end)} onChange={(v) => setEnd(fromLocalInput(v))} />
         </Field>
         <Field label={t('Lý do')}>
           <Input value={reason} onChange={(e) => setReason(e.target.value)} />

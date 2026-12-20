@@ -12,6 +12,7 @@ import { newKey } from '../lib/live.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { dayAt, fromLocalInput, METHOD_LABELS, SOURCE_LABELS, toLocalInput } from '../lib/hotel.ts';
 import { Button, Field, Input, Modal, Select, Textarea } from './ui.tsx';
+import { LocalDateTimeInput } from './TimeInput.tsx';
 import { emptyGuest, GuestFields, type GuestForm } from './GuestFields.tsx';
 
 export interface BookingPreset {
@@ -133,11 +134,11 @@ export function BookingForm({ walkin, preset, onClose }: { walkin: boolean; pres
             </Field>
             {!walkin && (
               <Field label={t('Nhận phòng')}>
-                <Input type="datetime-local" value={toLocalInput(start)} onChange={(e) => setStart(fromLocalInput(e.target.value))} />
+                <LocalDateTimeInput value={toLocalInput(start)} onChange={(v) => setStart(fromLocalInput(v))} />
               </Field>
             )}
             <Field label={t('Trả phòng dự kiến')}>
-              <Input type="datetime-local" value={toLocalInput(end)} onChange={(e) => setEnd(fromLocalInput(e.target.value))} />
+              <LocalDateTimeInput value={toLocalInput(end)} onChange={(v) => setEnd(fromLocalInput(v))} />
             </Field>
           </div>
           {end <= s && <div className="text-sm text-red-600">{t('Giờ trả phải sau giờ nhận')}</div>}
