@@ -1,6 +1,6 @@
 {
   "name": "holo-hotel",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "description": "HOLO Hotel - quản lý khách sạn, nhà nghỉ: sơ đồ phòng, đặt phòng chống trùng, nhận trả phòng, giá giờ qua đêm ngày, dịch vụ, buồng phòng, thu tiền và giao ca; chạy trên máy hoặc trên VPS",
