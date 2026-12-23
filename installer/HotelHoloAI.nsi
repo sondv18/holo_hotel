@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Hotel - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.5 /DSRCDIR=..\release\HotelHoloAI /DOUTFILE=..\release\HotelHoloAI-0.1.5-Setup.exe HotelHoloAI.nsi
+; Build: makensis /DVERSION=0.1.6 /DSRCDIR=..\release\HotelHoloAI /DOUTFILE=..\release\HotelHoloAI-0.1.6-Setup.exe HotelHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user

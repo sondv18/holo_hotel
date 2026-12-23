@@ -121,7 +121,7 @@ export function checkout(ctx: AppContext, actor: Actor, bookingId: string, i: z.
     pays.filter((p) => p.amount > 0).forEach((p, k) => recordPayment(ctx, actor, bookingId, { clientKey: `${i.clientKey}:p${k}`, kind: 'payment', method: p.method, amount: p.amount, note: '' }));
     const balance = bill.total - paidOf(ctx, bookingId);
     if (balance > 0) {
-      if (!i.allowDebt) throw badRequest(`Khách còn thiếu ${balance}đ`);
+      if (!i.allowDebt) throw badRequest(`Khách còn thiếu ${balance.toLocaleString('vi-VN')}đ`);
       if (!roleCan(actor.role, 'payment.debt')) throw forbidden('Bạn không có quyền cho khách nợ');
       if (i.debtReason.length < 2) throw badRequest('Nhập lý do ghi nợ');
     } else if (balance < 0) {
